@@ -1,0 +1,21 @@
+SELECT SLEEP(10);
+
+STOP REPLICA;
+CHANGE REPLICATION SOURCE TO
+    SOURCE_HOST='mysql_master',
+    SOURCE_PORT=3306,
+    SOURCE_USER='repl',
+    SOURCE_PASSWORD='slavepass',
+    SOURCE_SSL=1;
+
+START REPLICA;
+
+SHOW REPLICA STATUS
+
+CREATE TABLE IF NOT EXISTS replication_status (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    status VARCHAR(50),
+    checked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO replication_status (status) VALUES ('Slave initialized without GTID');
